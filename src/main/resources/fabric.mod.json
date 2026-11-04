@@ -13,6 +13,9 @@
 	"entrypoints": {
 		"client": [
 			"net.boostedbrightness.BoostedBrightness"
+		],
+		"modmenu": [
+			"net.boostedbrightness.ui.ModMenuIntegration"
 		]
 	},
 	"accessWidener": "boostedbrightness.accesswidener",
