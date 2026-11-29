@@ -126,10 +126,11 @@ public class BrightnessListWidget extends ElementListWidget<BrightnessListWidget
         }
 
         @Override
-        public void render(DrawContext context, int index, int y, boolean hovered, float tickDelta) {
+        public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+            int y = this.getContentY();
             for (ClickableWidget button : buttons) {
                 button.setY(y);
-                button.render(context, 0, 0, tickDelta);
+                button.render(context, mouseX, mouseY, tickDelta);
             }
 
             if (this.index >= 0) {
@@ -137,7 +138,7 @@ public class BrightnessListWidget extends ElementListWidget<BrightnessListWidget
                         String.valueOf(this.index + 1),
                         listWidget.width / 2 - 150 + 13,
                         y + 6,
-                        0xFFFFFF);
+                        0xFFFFFFFF);
             }
         }
 
