@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.0'
+version = '1.0.1'
 group = 'de.sarocesch.boostedbrightness'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
