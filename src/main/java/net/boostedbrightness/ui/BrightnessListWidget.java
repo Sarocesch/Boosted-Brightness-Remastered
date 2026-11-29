@@ -132,18 +132,18 @@ public class BrightnessListWidget extends ContainerObjectSelectionList<Brightnes
 
         // Note: In MC 1.21.10, render signature changed to renderContent
         // Using renderContent with simplified signature
-        public void renderContent(GuiGraphics guiGraphics, int index, int mouseX, boolean hovered, float partialTick) {
-            int y = this.listWidget.getRowTop(index);
+        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+            int y = this.getContentY();
             int entryHeight = 24; // Fixed height for entries
 
             for (AbstractWidget button : this.buttons) {
                 button.setY(y);
-                button.render(guiGraphics, mouseX, y, partialTick);
+                button.render(guiGraphics, mouseX, mouseY, partialTick);
             }
 
             if (this.index >= 0) {
                 guiGraphics.drawString(listWidget.minecraft.font, String.valueOf(this.index + 1),
-                        listWidget.width / 2 - 150 + 13, y + entryHeight / 3, 0xFFFFFF);
+                        listWidget.width / 2 - 150 + 13, y + entryHeight / 3, 0xFFFFFFFF);
             }
         }
 
