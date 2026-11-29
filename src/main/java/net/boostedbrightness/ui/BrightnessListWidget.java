@@ -126,9 +126,8 @@ public class BrightnessListWidget extends ContainerObjectSelectionList<Brightnes
         }
 
         @Override
-        public void renderContent(GuiGraphics guiGraphics, int x, int y, boolean hovered, float partialTick) {
-            int mouseX = (int) this.listWidget.minecraft.mouseHandler.xpos();
-            int mouseY = (int) this.listWidget.minecraft.mouseHandler.ypos();
+        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+            int y = this.getContentY();
             for (AbstractWidget button : this.buttons) {
                 button.setY(y);
                 button.render(guiGraphics, mouseX, mouseY, partialTick);
@@ -136,7 +135,7 @@ public class BrightnessListWidget extends ContainerObjectSelectionList<Brightnes
 
             if (this.index >= 0) {
                 guiGraphics.drawString(listWidget.minecraft.font, String.valueOf(this.index + 1),
-                        listWidget.width / 2 - 150 + 13, y + 6, 0xFFFFFF);
+                        listWidget.width / 2 - 150 + 13, y + 6, 0xFFFFFFFF);
             }
         }
 
